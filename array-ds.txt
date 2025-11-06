@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> reverseArray(vector<int> a) {
+    reverse(a.begin(), a.end());
+    return a;
+}
+
+int main() {
+    int n;
+    cin >> n;  // read size of array
+
+    vector<int> arr(n);
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];  // read array elements
+    }
+
+    vector<int> res = reverseArray(arr);
+
+    for (int i = 0; i < res.size(); i++) {
+        cout << res[i] << " ";   // print reversed array
+    }
+    return 0;
+}

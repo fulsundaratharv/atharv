@@ -1,0 +1,105 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+};
+
+
+Node* buildTree(vector<vector<int>>& indexes) {
+    Node* root = new Node(1);
+    queue<Node*> q;
+    q.push(root);
+    
+    for (int i = 0; i < indexes.size(); i++) {
+        Node* current = q.front();
+        q.pop();
+        
+        int left = indexes[i][0];
+        int right = indexes[i][1];
+        
+        if (left != -1) {
+            current->left = new Node(left);
+            q.push(current->left);
+        }
+        if (right != -1) {
+            current->right = new Node(right);
+            q.push(current->right);
+        }
+    }
+    return root;
+}
+
+
+void inorder(Node* root, vector<int>& res) {
+    if (!root) return;
+    inorder(root->left, res);
+    res.push_back(root->data);
+    inorder(root->right, res);
+}
+
+
+void swapAtDepth(Node* root, int k, int depth) {
+    if (!root) return;
+    
+    
+    if (depth % k == 0) {
+        swap(root->left, root->right);
+    }
+    
+    
+    swapAtDepth(root->left, k, depth + 1);
+    swapAtDepth(root->right, k, depth + 1);
+}
+
+
+vector<vector<int>> swapNodes(vector<vector<int>> indexes, vector<int> queries) {
+    vector<vector<int>> result;
+    Node* root = buildTree(indexes);
+    
+    for (int k : queries) {
+        swapAtDepth(root, k, 1);
+        vector<int> traversal;
+        inorder(root, traversal);  
+        result.push_back(traversal);
+    }
+    return result;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<vector<int>> indexes(n, vector<int>(2));
+    
+    for (int i = 0; i < n; i++) {
+        cin >> indexes[i][0] >> indexes[i][1];
+    }
+    
+    int t;
+    cin >> t;
+    vector<int> queries(t);
+    for (int i = 0; i < t; i++) {
+        cin >> queries[i];
+    }
+    
+    vector<vector<int>> ans = swapNodes(indexes, queries);
+    
+    for (auto v : ans) {
+        for (int i = 0; i < v.size(); i++) {
+            cout << v[i] << (i == v.size() - 1 ? '\n' : ' ');
+        }
+    }
+    
+    return 0;
+}
+
+
+
+

@@ -1,0 +1,70 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> parent, sz;
+
+// Find with path compression
+int findParent(int x) {
+    if (parent[x] != x)
+        parent[x] = findParent(parent[x]);
+    return parent[x];
+}
+
+// Union by size
+void unionSets(int a, int b) {
+    a = findParent(a);
+    b = findParent(b);
+    if (a != b) {
+        if (sz[a] < sz[b]) swap(a, b);
+        parent[b] = a;
+        sz[a] += sz[b];
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n;
+    cin >> n;
+
+    // Total nodes = 2*N (as per question)
+    int totalNodes = 2 * n;
+
+    parent.resize(totalNodes + 1);
+    sz.resize(totalNodes + 1, 1);
+
+    // Initialize DSU
+    for (int i = 1; i <= totalNodes; i++) {
+        parent[i] = i;
+    }
+
+    // Read & union edges
+    for (int i = 0; i < n; i++) {
+        int u, v;
+        cin >> u >> v;
+        unionSets(u, v);
+    }
+
+    int smallest = INT_MAX, largest = INT_MIN;
+
+    // Check component sizes
+    for (int i = 1; i <= totalNodes; i++) {
+        if (parent[i] == i && sz[i] > 1) { // ignore single nodes
+            smallest = min(smallest, sz[i]);
+            largest = max(largest, sz[i]);
+        }
+    }
+
+    cout << smallest << " " << largest;
+
+    return 0;
+}
+
+
+
+
+
+
+
+
